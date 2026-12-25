@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · Local Ollama Chat</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script src="/static/js/auth.js" defer></script>
+</head>
+<body class="auth-page">
+  <a class="brand auth-brand" href="/"><span class="brand-mark">◈</span> local<span>chat</span></a>
+  <main class="auth-card">
+    <a class="back-link" href="/">← Back to home</a>
+    <div class="auth-heading"><span class="auth-symbol">↗</span><h1>Welcome back</h1><p>Log in to continue your conversations.</p></div>
+    <div class="alert" id="auth-alert" role="alert" aria-live="polite" hidden></div>
+    <form id="login-form" novalidate>
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" required maxlength="50" placeholder="Your username">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Your password">
+      <button class="button button-primary auth-submit" type="submit">Log in <span>→</span></button>
+    </form>
+    <p class="auth-switch">New here? <a href="/register">Create an account</a></p>
+    <div class="auth-local"><i></i> Your data stays on this device</div>
+  </main>
+</body>
+</html>

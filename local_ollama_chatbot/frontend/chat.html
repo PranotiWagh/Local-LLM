@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat · Local Ollama Chat</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script src="/static/js/chat.js" defer></script>
+</head>
+<body class="chat-page">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="/"><span class="brand-mark">◈</span> local<span>chat</span></a>
+        <button class="icon-button sidebar-collapse" id="sidebar-collapse" aria-label="Collapse sidebar" title="Collapse sidebar">‹</button>
+      </div>
+      <button class="new-chat-button" id="new-chat"><span>＋</span> New chat <kbd>⌘ K</kbd></button>
+      <div class="conversation-heading">YOUR CHATS <span id="chat-count">0</span></div>
+      <nav class="conversation-list" id="conversation-list" aria-label="Saved conversations"></nav>
+      <div class="sidebar-bottom">
+        <div class="account-avatar" id="user-avatar">U</div>
+        <div class="account-info"><strong id="user-name">Local user</strong><small id="user-handle"></small></div>
+        <button class="icon-button logout-button" id="logout" title="Log out" aria-label="Log out">↗</button>
+      </div>
+    </aside>
+    <main class="chat-main">
+      <header class="chat-header">
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open sidebar">☰</button>
+        <div class="model-control"><span>MODEL</span><select id="model-select" aria-label="Ollama model"><option value="">Loading models…</option></select></div>
+        <div class="connection-status" id="connection-status"><i></i><span>Checking Ollama</span></div>
+      </header>
+      <section class="chat-content">
+        <div class="welcome" id="welcome">
+          <div class="welcome-mark">✳</div>
+          <div class="welcome-kicker">A LITTLE SPACE TO THINK</div>
+          <h1>What’s on your mind<span>?</span></h1>
+          <p>Your local AI is ready when you are.</p>
+          <div class="prompt-grid">
+            <button class="prompt-card" data-prompt="Help me understand a complex idea in simple terms."><span>◈</span><strong>Make it make sense</strong><small>Break down a tricky idea</small><b>↗</b></button>
+            <button class="prompt-card" data-prompt="Help me brainstorm some fresh ideas for a project I’m working on."><span>✳</span><strong>Get creative</strong><small>Explore ideas together</small><b>↗</b></button>
+            <button class="prompt-card" data-prompt="Help me plan my week and prioritize what matters most."><span>◷</span><strong>Find a plan</strong><small>Turn thoughts into action</small><b>↗</b></button>
+            <button class="prompt-card" data-prompt="Teach me something interesting that I probably don’t know yet."><span>⌘</span><strong>Learn something new</strong><small>Follow your curiosity</small><b>↗</b></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+      <form class="composer-area" id="chat-form">
+        <div class="composer-box">
+          <textarea id="message-input" rows="1" placeholder="Message your local AI…" aria-label="Write a message"></textarea>
+          <div class="composer-footer"><span><i></i> PRIVATE · LOCAL</span><button class="send-button" id="send-button" type="submit" aria-label="Send message">↑</button></div>
+        </div>
+        <p class="composer-caption">Local models can make mistakes. Your chats stay on this device.</p>
+      </form>
+    </main>
+  </div>
+</body>
+</html>
